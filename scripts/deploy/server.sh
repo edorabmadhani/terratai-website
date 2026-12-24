@@ -62,7 +62,7 @@ rsync -a --exclude=/.env --exclude=/vendor/ "$STG/app/" "$APP/" || gagal "salin 
 rsync -a --delete "$STG/app/vendor/" "$APP/vendor/" || gagal "salin vendor"
 # Aset publik (foto/unggahan = data produksi: jangan ditimpa/dihapus)
 rsync -a --delete "$STG/doc/build" "$DOC/" || gagal "salin aset build"
-cp "$STG/doc/favicon.svg" "$STG/doc/index.php" "$STG/doc/.htaccess" "$DOC/" || gagal "salin berkas docroot"
+cp "$STG/doc/favicon.svg" "$STG/doc/logo-terratai.svg" "$STG/doc/index.php" "$STG/doc/.htaccess" "$DOC/" || gagal "salin berkas docroot"
 # Galat PHP di luar Laravel (fatal sebelum aplikasi jalan) dicatat ke berkas privat, bukan hilang di log server.
 # Jalurnya absolut dan khusus server, jadi ditambahkan di sini, bukan di public/.user.ini repo.
 # Berlaku setelah user_ini.cache_ttl (±5 menit).

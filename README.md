@@ -1,8 +1,44 @@
-# Terratai: situs dan portal anggota
+<p align="center">
+  <img src="public/logo-terratai.svg" alt="Logo Terratai" width="96">
+</p>
 
-Situs Terratai, komunitas belajar AI yang berpusat di Banyumas, Jawa Tengah. Satu aplikasi untuk halaman publik, portal anggota, dan panel pengurus.
+<h1 align="center">Terratai</h1>
 
-## Fitur
+<p align="center">
+  Komunitas belajar AI yang berpusat di Banyumas dan terbuka untuk siapa saja di Indonesia.<br>
+  <a href="https://terratai.ai.id"><strong>terratai.ai.id</strong></a> ·
+  <a href="https://terratai.ai.id/masuk">Gabung gratis</a> ·
+  <a href="https://terratai.ai.id/acara">Acara</a> ·
+  <a href="CONTRIBUTING.md">Ikut berkontribusi</a>
+</p>
+
+Repo ini berisi kode situs Terratai: halaman publik, portal anggota, dan panel pengurus. Situsnya dipakai sehari-hari oleh komunitas, dan siapa pun boleh ikut memperbaikinya.
+
+## Kenalan dengan Terratai
+
+Kami belajar memakai AI untuk kerja, usaha, sekolah, dan berkarya. Kamu tidak perlu bisa coding, dan keanggotaannya gratis.
+
+Sebagai anggota, kamu bisa:
+
+- ikut acara komunitas, dengan tema yang diambil dari minat anggota;
+- menampilkan karya dan tulisanmu di situs;
+- melihat contoh pemakaian AI untuk [UMKM](https://terratai.ai.id/use-case/umkm) dan [sekolah](https://terratai.ai.id/use-case/sekolah);
+- mengajukan [chapter](https://terratai.ai.id/chapter) di daerahmu.
+
+**[Gabung di terratai.ai.id](https://terratai.ai.id/masuk)** dengan akun Google, lalu isi survei minat supaya kami tahu apa yang ingin kamu pelajari. Sekolah, usaha, atau lembaga yang ingin bekerja sama bisa mengisi [form kemitraan](https://terratai.ai.id/kemitraan).
+
+## Ikut berkontribusi
+
+Kontribusi terbuka untuk umum, termasuk kalau ini pull request pertamamu. Tidak harus kode:
+
+- **Lapor masalah:** ada halaman yang rusak atau membingungkan? [Buka issue](https://github.com/edorabmadhani/terratai-website/issues/new).
+- **Usul fitur:** ceritakan kebutuhannya lewat issue sebelum mulai menulis kode.
+- **Perbaiki teks:** salah ketik, kalimat yang kurang jelas, atau dokumentasi.
+- **Tulis kode:** perbaikan bug, aksesibilitas, tampilan di HP, atau tes.
+
+Cara menjalankan proyek, aturan kode, dan langkah pull request ada di [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Fitur situs
 
 - **Publik:** beranda dengan peta sebaran anggota, program, acara, use case (UMKM dan sekolah), chapter, karya, blog, direktori anggota, dan cek keaslian sertifikat.
 - **Anggota:** masuk dengan Google, survei minat, daftar acara gratis atau berbayar, sertifikat PDF, kirim karya dan tulisan, voting, dan pengajuan chapter.
@@ -22,13 +58,6 @@ Butuh PHP 8.4 (dengan GD), Composer, dan Node.js.
 ```
 
 Skrip ini memasang dependensi, mengisi data contoh fiktif, mencetak tautan masuk untuk empat akun contoh, lalu membuka situs di http://127.0.0.1:8130. Tanpa `--data-baru`, database yang ada tetap dipakai.
-
-## Tes
-
-```bash
-php artisan test
-./vendor/bin/pint --test
-```
 
 ## Deploy
 

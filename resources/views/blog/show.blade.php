@@ -56,6 +56,8 @@
             </div>
             @if ($artikel->foto_sampul)
                 <img src="{{ $artikel->foto_sampul }}" alt="{{ $artikel->judul }}" width="1200" height="675" fetchpriority="high" class="mt-10 aspect-video w-full rounded-2xl border border-white/10 object-cover">
+            @else
+                @include('blog.sampul-bawaan', ['kelas' => 'mt-10 rounded-2xl border border-white/10'])
             @endif
             <p class="mt-10 text-lg leading-relaxed text-white/70">{{ $artikel->ringkasan }}</p>
             <div class="isi-teks mt-8">{!! \App\Support\TeksRingan::html($artikel->isi) !!}</div>

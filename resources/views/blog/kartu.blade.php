@@ -2,9 +2,7 @@
     @if ($artikelItem->foto_sampul)
         <img src="{{ $artikelItem->foto_sampul }}" alt="" width="640" height="360" class="aspect-video w-full object-cover" loading="lazy">
     @else
-        <div class="pita grid h-32 w-full place-items-center" aria-hidden="true">
-            <x-ikon :nama="\App\Support\Minat::semua()[$artikelItem->kategori]['ikon'] ?? 'newspaper'" class="size-12 text-merek" />
-        </div>
+        @include('blog.sampul-bawaan')
     @endif
     <div class="flex flex-1 flex-col p-6">
         <div class="flex flex-wrap items-center gap-2 text-xs text-white/70">

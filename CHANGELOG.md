@@ -18,3 +18,7 @@ Rilis pertama situs Terratai, penerus portal Komunitas AI Purwokerto.
 ### Diperbaiki
 
 - Logo tidak tampil di server karena berkasnya tidak ikut terkirim saat deploy.
+
+### Keamanan
+
+- Memperbarui Laravel, Symfony, Guzzle, phpseclib, dan pustaka PHP lain yang punya celah keamanan yang sudah diketahui.

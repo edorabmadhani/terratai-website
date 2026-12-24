@@ -1,4 +1,4 @@
-<section class="pb-14 pt-24 sm:pt-28 lg:pb-20" aria-labelledby="judul-hero">
+<section class="pt-24 sm:pt-28" aria-labelledby="judul-hero">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.08fr_1fr] lg:gap-14">
         <div>
             <h1 id="judul-hero" class="judul-hero">

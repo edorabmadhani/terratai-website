@@ -15,6 +15,10 @@ Rilis pertama situs Terratai, penerus portal Komunitas AI Purwokerto.
 - README dalam Bahasa Indonesia, Inggris, dan Mandarin, panduan kontribusi, dan changelog ini.
 - Lisensi MIT untuk kode situs. Nama dan logo Terratai tidak termasuk.
 
+### Dihapus
+
+- Deretan angka jumlah anggota, kabupaten/kota, dan acara di beranda.
+
 ### Diperbaiki
 
 - Logo tidak tampil di server karena berkasnya tidak ikut terkirim saat deploy.

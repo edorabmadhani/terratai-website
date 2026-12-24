@@ -7,7 +7,6 @@
 {{-- Urutan bagian: docs/superpowers/specs/2026-12-24-redesign-terratai-design.md bagian 5. --}}
 @section('isi')
     @include('beranda.hero')
-    @include('beranda.angka')
     @include('beranda.program')
     @include('beranda.acara')
     @include('beranda.sebaran')

@@ -110,7 +110,7 @@ class HalamanPublikTest extends TestCase
         $this->atur('ambang_statistik', '5');
         User::factory()->lengkap()->count(3)->create();
 
-        $this->get('/')->assertSee('Peta sebaran tampil setelah 5 anggota')->assertDontSee('Anggota terdaftar');
+        $this->get('/')->assertSee('Peta sebaran tampil setelah 5 anggota');
     }
 
     public function test_statistik_tampil_setelah_ambang_dan_hanya_menghitung_anggota_aktif(): void
@@ -130,7 +130,8 @@ class HalamanPublikTest extends TestCase
         $this->assertSame(3, $statistik->minat()['konten-medsos']);
         $this->assertCount(count(Minat::semua()), $statistik->minat());
 
-        $this->get('/')->assertSee('Anggota terdaftar');
+        // Pita angka (anggota, daerah, acara) sengaja tidak ada di beranda; yang tampil hanya peta sebaran
+        $this->get('/')->assertDontSee('Peta sebaran tampil setelah')->assertDontSee('Anggota terdaftar')->assertDontSee('Acara terlaksana');
     }
 
     public function test_jumlah_daerah_sama_dengan_kabupaten_kota_di_peta_sebaran(): void

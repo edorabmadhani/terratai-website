@@ -86,7 +86,7 @@ class DaftarPengaturan
                 'pwt_ai_aktif' => ['label' => 'PWT AI (extension) aktif', 'tipe' => 'saklar', 'default' => '1', 'aturan' => ['boolean'], 'bantuan' => 'Matikan untuk menghentikan penerbitan kunci baru. Kunci yang sudah dipakai anggota tetap berlaku; cabut lewat panel Token Manager bila perlu.'],
             ]],
             'statistik' => ['judul' => 'Statistik Beranda', 'bidang' => [
-                'ambang_statistik' => ['label' => 'Minimal anggota sebelum angka ditampilkan', 'tipe' => 'angka', 'default' => '20', 'aturan' => ['integer', 'min:0', 'max:10000'], 'bantuan' => 'Di bawah angka ini, beranda menampilkan teks umum, bukan jumlah anggota yang masih sedikit.'],
+                'ambang_statistik' => ['label' => 'Minimal anggota sebelum peta sebaran ditampilkan', 'tipe' => 'angka', 'default' => '20', 'aturan' => ['integer', 'min:0', 'max:10000'], 'bantuan' => 'Di bawah angka ini, beranda menampilkan teks ajakan bergabung, bukan peta sebaran.'],
             ]],
         ];
     }

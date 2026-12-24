@@ -1,0 +1,29 @@
+# rsync aplikasi ke ~/laravel/__APLIKASI__ (docroot dikirim terpisah dari public/)
+/.env
+/.git/
+/node_modules/
+/tests/
+/docs/
+/public/
+/storage/app/
+/storage/logs/
+/storage/framework/
+/bootstrap/cache/*.php
+/database/database.sqlite*
+/.phpunit.cache/
+/.phpunit.result.cache
+/phpunit.xml
+/vite.config.js
+/package.json
+/package-lock.json
+/resources/js/
+/resources/css/
+/scripts/
+/.claude/
+*.md
+# Data pribadi (jawaban Google Form, ekspor CSV) TIDAK boleh ikut terkirim ke server
+*.xlsx
+*.xls
+*.csv
+*.ods
+.DS_Store

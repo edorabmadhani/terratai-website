@@ -1,0 +1,45 @@
+#+PHPVersion
+#=php84
+AddHandler x-httpd-php84 .php
+#-PHPVersion
+
+Options -Indexes
+
+# Header keamanan juga untuk berkas statis (build/, foto/, favicon) yang tidak lewat Laravel
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews
+    </IfModule>
+
+    RewriteEngine On
+
+    # Authorization & XSRF header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Berkas tersembunyi (.env, .user.ini, .htaccess, .git) tidak pernah disajikan
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # Folder unggahan & aset: jangan pernah eksekusi skrip
+    RewriteRule ^(foto|build)/.*\.(php[0-9]?|phtml|phar|pht|cgi|pl|py|sh)$ - [F,L]
+
+    # Trailing slash → tanpa slash (301), kecuali folder
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Front controller
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

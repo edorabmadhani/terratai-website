@@ -1,0 +1,20 @@
+# Changelog
+
+Perubahan penting pada situs Terratai, yang terbaru di atas. Situs ini diperbarui bertahap tanpa nomor versi, jadi catatannya dikelompokkan per tanggal. Susunannya mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
+
+## 2026-12-24
+
+Rilis pertama situs Terratai, penerus portal Komunitas AI Purwokerto.
+
+### Ditambahkan
+
+- Tampilan baru dengan logo Terratai, tema terang dan gelap, serta peta sebaran anggota di beranda.
+- Halaman Program, Chapter, Use Case (UMKM dan sekolah), dan Tentang Kami.
+- Pengajuan chapter oleh anggota, dan panel pengurus untuk meninjaunya.
+- Logo Terratai sebagai gambar bawaan untuk tulisan blog tanpa foto sampul.
+- README dalam Bahasa Indonesia, Inggris, dan Mandarin, panduan kontribusi, dan changelog ini.
+- Lisensi MIT untuk kode situs. Nama dan logo Terratai tidak termasuk.
+
+### Diperbaiki
+
+- Logo tidak tampil di server karena berkasnya tidak ikut terkirim saat deploy.

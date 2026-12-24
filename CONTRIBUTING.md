@@ -41,7 +41,8 @@ Situs terbuka di http://127.0.0.1:8130 dengan data contoh fiktif. Skrip mencetak
    ./vendor/bin/pint --test
    ```
 
-6. Buka pull request. Jelaskan apa yang berubah dan alasannya, dan lampirkan tangkapan layar kalau tampilannya berubah.
+6. Kalau perubahannya terasa oleh pengguna, tambahkan satu baris di [CHANGELOG.md](CHANGELOG.md).
+7. Buka pull request. Jelaskan apa yang berubah dan alasannya, dan lampirkan tangkapan layar kalau tampilannya berubah.
 
 Format pesan commit: `<jenis>: <deskripsi>`, misalnya `fix: tombol daftar tertutup menu di HP`. Jenis yang dipakai: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
 
@@ -59,3 +60,7 @@ Format pesan commit: `<jenis>: <deskripsi>`, misalnya `fix: tombol daftar tertut
 ## Yang tidak boleh masuk repo
 
 `.env`, kunci API, database, ekspor anggota, dan data pribadi siapa pun. Untuk contoh dan tes, pakai data fiktif.
+
+## Lisensi kontribusi
+
+Dengan mengirim pull request, kamu setuju kontribusimu dirilis dengan [lisensi MIT](LICENSE) yang sama dengan proyek ini.

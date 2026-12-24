@@ -2,10 +2,14 @@
   <img src="public/logo-terratai.svg" alt="Logo Terratai" width="96">
 </p>
 
-<h1 align="center">Terratai</h1>
+<h1 align="center">Terratai: Komunitas AI Indonesia</h1>
 
 <p align="center">
-  Komunitas belajar AI yang berpusat di Banyumas dan terbuka untuk siapa saja di Indonesia.<br>
+  <strong>Bahasa Indonesia</strong> · <a href="README.en.md">English</a> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  Komunitas belajar AI (kecerdasan buatan) yang berpusat di Purwokerto, Banyumas, dan terbuka untuk siapa saja di Indonesia.<br>
   <a href="https://terratai.ai.id"><strong>terratai.ai.id</strong></a> ·
   <a href="https://terratai.ai.id/masuk">Gabung gratis</a> ·
   <a href="https://terratai.ai.id/acara">Acara</a> ·
@@ -16,7 +20,7 @@ Repo ini berisi kode situs Terratai: halaman publik, portal anggota, dan panel p
 
 ## Kenalan dengan Terratai
 
-Kami belajar memakai AI untuk kerja, usaha, sekolah, dan berkarya. Kamu tidak perlu bisa coding, dan keanggotaannya gratis.
+Terratai, dulu bernama Komunitas AI Purwokerto, adalah tempat belajar AI bareng untuk pemula sampai yang sudah mahir. Kami belajar memakai ChatGPT dan alat AI lain untuk kerja, usaha, sekolah, dan berkarya. Kamu tidak perlu bisa coding, dan keanggotaannya gratis.
 
 Sebagai anggota, kamu bisa:
 
@@ -26,6 +30,16 @@ Sebagai anggota, kamu bisa:
 - mengajukan [chapter](https://terratai.ai.id/chapter) di daerahmu.
 
 **[Gabung di terratai.ai.id](https://terratai.ai.id/masuk)** dengan akun Google, lalu isi survei minat supaya kami tahu apa yang ingin kamu pelajari. Sekolah, usaha, atau lembaga yang ingin bekerja sama bisa mengisi [form kemitraan](https://terratai.ai.id/kemitraan).
+
+## Pertanyaan yang sering muncul
+
+**Apakah ada komunitas AI di Indonesia untuk pemula?** Ada. Terratai terbuka untuk pemula, termasuk yang belum pernah memakai AI.
+
+**Apakah harus tinggal di Purwokerto atau Banyumas?** Tidak. Pusatnya di sana, tetapi anggotanya boleh dari daerah mana saja.
+
+**Bagaimana kalau di kotaku belum ada komunitas AI?** Ajukan [chapter Terratai](https://terratai.ai.id/chapter) untuk kabupaten atau kotamu.
+
+**Apakah berbayar?** Keanggotaannya gratis. Sebagian acara bisa berbayar, dan biayanya tertulis di halaman acara.
 
 ## Ikut berkontribusi
 
@@ -71,3 +85,11 @@ Setelah deploy pertama:
 4. Matikan "sembunyikan dari Google" di Pengaturan saat situs siap dibuka.
 
 Jangan simpan ekspor anggota, kunci API, atau `.env` di repo ini.
+
+## Riwayat perubahan
+
+Lihat [CHANGELOG.md](CHANGELOG.md).
+
+## Lisensi
+
+Kode situs ini memakai [lisensi MIT](LICENSE). Nama dan logo Terratai tidak termasuk dalam lisensi itu. Kalau kamu memakai kode ini untuk komunitasmu sendiri, ganti nama dan logonya.

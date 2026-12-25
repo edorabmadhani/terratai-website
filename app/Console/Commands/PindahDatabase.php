@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Database\Connection;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
@@ -82,7 +83,7 @@ class PindahDatabase extends Command
             $ke->commit();
         } catch (Throwable $e) {
             $ke->rollBack();
-            $this->error('Dibatalkan, tujuan tidak berubah. '.($t ?? '').': '.$e->getMessage());
+            $this->error('Dibatalkan, tujuan tidak berubah. '.($t ?? '').': '.$this->pesanAman($e));
 
             return self::FAILURE;
         } finally {
@@ -91,6 +92,14 @@ class PindahDatabase extends Command
         $this->info(count($tabel).' tabel dipindahkan dan dicocokkan per baris.');
 
         return self::SUCCESS;
+    }
+
+    /** Pesan driver saja: pesan QueryException memuat isi baris (email, WA), begitu juga nilai kembar yang disebut MySQL. */
+    private function pesanAman(Throwable $e): string
+    {
+        $pesan = $e instanceof QueryException ? (string) $e->getPrevious()?->getMessage() : $e->getMessage();
+
+        return (string) preg_replace("/Duplicate entry '.*' for key/s", 'Duplicate entry (nilai disembunyikan) for key', $pesan);
     }
 
     /** Skema tujuan harus sudah dimigrasi sampai migrasi terakhir sumber. */
@@ -134,7 +143,7 @@ class PindahDatabase extends Command
         return [count($a), count($b), $a === $b ? 'cocok' : 'BEDA'];
     }
 
-    /** Samakan representasi: angka sebagai string, JSON dengan kunci terurut (MySQL menata ulang kolom JSON). */
+    /** Samakan representasi: angka sebagai string, JSON dengan kunci terurut (MySQL menata ulang kolom JSON), tanggal tanpa jam nol. */
     private function normal(mixed $v): ?string
     {
         if ($v === null) {
@@ -150,6 +159,7 @@ class PindahDatabase extends Command
             return 'json:'.json_encode($urut($j));
         }
 
-        return (string) $v;
+        // Kolom DATE: "2026-12-07 00:00:00" (SQLite) = "2026-12-07" (MySQL). Jam selain tengah malam tetap dianggap beda.
+        return (string) preg_replace('/^(\d{4}-\d{2}-\d{2}) 00:00:00$/', '$1', (string) $v);
     }
 }

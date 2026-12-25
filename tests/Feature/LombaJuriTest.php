@@ -142,7 +142,8 @@ class LombaJuriTest extends TestCase
         $this->assertSame(0, NilaiJuri::count());
 
         $this->actingAs($juri)->post($url, ['skor' => ['filosofi' => 8, 'estetika' => 7, 'fungsi' => 9, 'guideline' => 6], 'catatan' => 'Rapi'])->assertSessionHasNoErrors();
-        $this->assertSame(['filosofi' => 8, 'estetika' => 7, 'fungsi' => 9, 'guideline' => 6], NilaiJuri::first()->skor);
+        // Tanpa memeriksa urutan kunci: MySQL menata ulang isi kolom JSON
+        $this->assertEquals(['filosofi' => 8, 'estetika' => 7, 'fungsi' => 9, 'guideline' => 6], NilaiJuri::first()->skor);
 
         $this->lomba->forceFill(['kurasi_dikunci_at' => now()])->save();
         $this->actingAs($juri)->post($url, ['skor' => ['filosofi' => 1, 'estetika' => 1, 'fungsi' => 1, 'guideline' => 1]])->assertSessionHasErrors('skor');

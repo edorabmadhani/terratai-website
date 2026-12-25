@@ -95,6 +95,7 @@ class KeamananLanjutanTest extends TestCase
         // Database berkas sungguhan (koneksi terpisah, di luar transaksi RefreshDatabase; VACUUM tidak boleh di dalam transaksi)
         $db = tempnam(sys_get_temp_dir(), 'cadangan').'.sqlite';
         touch($db);
+        $bawaan = config('database.default');
         config(['database.connections.cadangan_uji' => ['driver' => 'sqlite', 'database' => $db, 'prefix' => '', 'foreign_key_constraints' => true], 'database.default' => 'cadangan_uji']);
         DB::statement('CREATE TABLE contoh (id INTEGER PRIMARY KEY, nama TEXT)');
         DB::insert("INSERT INTO contoh (nama) VALUES ('isi cadangan')");
@@ -110,6 +111,6 @@ class KeamananLanjutanTest extends TestCase
         $this->assertStringContainsString('isi cadangan', $isi);
         array_map('unlink', $berkas);
         @unlink($db);
-        config(['database.default' => 'sqlite']);
+        config(['database.default' => $bawaan]);
     }
 }

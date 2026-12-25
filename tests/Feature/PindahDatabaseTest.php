@@ -95,6 +95,48 @@ class PindahDatabaseTest extends TestCase
         $this->assertSame('Ani', DB::connection('mysql_uji')->table('users')->where('id', 7)->value('nama'), 'isi lama tujuan utuh');
     }
 
+    public function test_alamat_foto_google_yang_panjang_ikut_pindah(): void
+    {
+        $this->isiSumber();
+        // Alamat foto Google bisa lebih dari 1.000 karakter (ditemukan saat latihan pindah, 25 Des 2026)
+        $foto = 'https://lh3.googleusercontent.com/a-/'.str_repeat('x', 1200).'=s96-c';
+        DB::connection('sumber_uji')->table('users')->where('id', 7)->update(['foto_url' => $foto]);
+
+        $this->assertSame(0, Artisan::call('komunitas:pindah-database', ['tujuan' => 'mysql_uji', '--dari' => 'sumber_uji']));
+
+        $this->assertSame($foto, DB::connection('mysql_uji')->table('users')->where('id', 7)->value('foto_url'));
+    }
+
+    public function test_kolom_tanggal_cocok_walau_ditulis_berbeda_tetapi_jam_yang_hilang_ketahuan(): void
+    {
+        $this->isiSumber();
+        // Cast `date` Laravel menyimpan "Y-m-d 00:00:00" di SQLite, kolom DATE MySQL menyimpan "Y-m-d"
+        DB::connection('sumber_uji')->table('periode_kepengurusan')->insert(['id' => 1, 'nama' => 'Contoh', 'mulai' => '2026-12-07 00:00:00',
+            'selesai' => '2031-12-07 00:00:00', 'created_at' => now(), 'updated_at' => now()]);
+        $this->assertSame(0, Artisan::call('komunitas:pindah-database', ['tujuan' => 'mysql_uji', '--dari' => 'sumber_uji', '--uji' => true]), Artisan::output());
+
+        DB::connection('sumber_uji')->table('periode_kepengurusan')->update(['mulai' => '2026-12-07 10:30:00']);
+        $this->assertSame(1, Artisan::call('komunitas:pindah-database', ['tujuan' => 'mysql_uji', '--dari' => 'sumber_uji', '--uji' => true]));
+        $this->assertStringContainsString('BEDA', Artisan::output());
+    }
+
+    public function test_pesan_galat_tidak_mencetak_data_anggota(): void
+    {
+        $this->isiSumber();
+        DB::connection('sumber_uji')->table('users')->where('id', 7)->update(['nama' => str_repeat('x', 300)]);
+        $this->assertSame(1, Artisan::call('komunitas:pindah-database', ['tujuan' => 'mysql_uji', '--dari' => 'sumber_uji']));
+        $keluaran = Artisan::output();
+        $this->assertStringContainsString("column 'nama'", $keluaran, 'kolom penyebab tetap disebut');
+        $this->assertStringNotContainsString('@contoh.test', $keluaran);
+
+        // Email kembar beda huruf besar: sah di SQLite, bentrok di MySQL
+        DB::connection('sumber_uji')->table('users')->where('id', 7)->update(['nama' => 'Ani', 'email' => 'BUDI@contoh.test']);
+        $this->assertSame(1, Artisan::call('komunitas:pindah-database', ['tujuan' => 'mysql_uji', '--dari' => 'sumber_uji']));
+        $keluaran = Artisan::output();
+        $this->assertStringContainsString('Duplicate entry', $keluaran);
+        $this->assertStringNotContainsStringIgnoringCase('budi@contoh.test', $keluaran);
+    }
+
     public function test_cadangan_mysql_berupa_dump_privat(): void
     {
         $this->isiSumber();

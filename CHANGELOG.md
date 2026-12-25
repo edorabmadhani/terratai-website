@@ -15,6 +15,8 @@ Perubahan penting pada situs Terratai, yang terbaru di atas. Situs ini diperbaru
 - Tanggal perubahan profil di sitemap ikut berubah setiap kali anggota masuk.
 - Halaman kategori yang masih kosong tidak lagi ditawarkan ke mesin pencari.
 - Alamat dengan `www` dialihkan ke alamat tanpa `www`.
+- Alamat foto profil Google yang sangat panjang kini muat di MySQL/MariaDB.
+- Perintah pindah database membandingkan tanggal dengan benar, dan pesan galatnya tidak lagi memuat isi data.
 
 ## 2026-12-24
 

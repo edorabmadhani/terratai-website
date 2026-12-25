@@ -1,7 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Karya AI Anggota | '.$situs->nama_pendek)
-@section('deskripsi', 'Etalase karya AI anggota '.$situs->nama_komunitas.': chatbot, otomasi, desain, video, dan aplikasi buatan anggota dari berbagai daerah.')
+@section('title', ($kategori ? \App\Support\Minat::semua()[$kategori]['singkat'].' — ' : '').'Karya AI Anggota | '.$situs->nama_pendek)
+@section('deskripsi', $kategori
+    ? 'Karya AI anggota '.$situs->nama_komunitas.' di kategori '.\App\Support\Minat::label($kategori).'. Lihat hasilnya dan kenali pembuatnya.'
+    : 'Etalase karya AI anggota '.$situs->nama_komunitas.': chatbot, otomasi, desain, video, dan aplikasi buatan anggota dari berbagai daerah.')
+@if ($kategori && $daftar->isEmpty())
+    @section('robots', 'noindex, follow')
+@endif
 @section('canonical', $daftar->currentPage() > 1 ? $daftar->url($daftar->currentPage()) : ($kategori ? route('karya.index', ['kategori' => $kategori]) : route('karya.index')))
 
 @section('isi')

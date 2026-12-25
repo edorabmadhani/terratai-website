@@ -87,7 +87,8 @@ class MasukController extends Controller
         if ($user->diblokir_at) {
             return redirect()->route('masuk')->withErrors(['masuk' => 'Akunmu dinonaktifkan pengurus. Hubungi pengurus jika menurutmu ini keliru.']);
         }
-        $user->forceFill(['terakhir_masuk_at' => now()])->save();
+        // Tanpa menyentuh updated_at: login bukan perubahan isi profil (updated_at = lastmod di sitemap & IndexNow)
+        User::withoutTimestamps(fn () => $user->forceFill(['terakhir_masuk_at' => now()])->save());
         // "Ingat saya" hanya untuk anggota biasa. Akun pengurus ke atas (akses data pribadi & uang)
         // berakhir setelah sesi idle (SESSION_LIFETIME), agar perangkat yang tertinggal tidak terbuka berbulan-bulan.
         Auth::login($user, remember: $user->tingkat() < 2);

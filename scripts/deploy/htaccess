@@ -33,6 +33,11 @@ Options -Indexes
     # Folder unggahan & aset: jangan pernah eksekusi skrip
     RewriteRule ^(foto|build)/.*\.(php[0-9]?|phtml|phar|pht|cgi|pl|py|sh)$ - [F,L]
 
+    # www → tanpa www (301), agar mesin pencari hanya melihat satu alamat. /.well-known dilewati (pembaruan sertifikat).
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
     # Trailing slash → tanpa slash (301), kecuali folder
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$

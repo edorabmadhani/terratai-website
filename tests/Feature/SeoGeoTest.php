@@ -91,9 +91,28 @@ class SeoGeoTest extends TestCase
         $this->assertStringContainsString('"logo":"'.url($logo).'"', $html, 'logo masuk JSON-LD Organization');
     }
 
+    public function test_data_organisasi_punya_logo_bawaan_dan_nama_lama(): void
+    {
+        $html = $this->get('/')->getContent();
+
+        $this->assertStringContainsString('"logo":"'.url('/logo-terratai.svg').'"', $html);
+        $this->assertSame(2, substr_count($html, '"alternateName":"Komunitas AI Purwokerto"'), 'Organization dan WebSite');
+    }
+
+    public function test_aset_docroot_ikut_dikirim_saat_deploy(): void
+    {
+        foreach (['favicon.svg', 'logo-terratai.svg', 'og-terratai.png'] as $berkas) {
+            $this->assertFileExists(public_path($berkas));
+            $this->assertStringContainsString("public/{$berkas}", file_get_contents(base_path('scripts/deploy-stackcp.sh')));
+            $this->assertStringContainsString("doc/{$berkas}", file_get_contents(base_path('scripts/deploy/server.sh')));
+        }
+    }
+
     public function test_gambar_berbagi_situs_dan_per_halaman(): void
     {
-        $this->get('/')->assertDontSee('og:image', false)->assertSee('content="summary"', false);
+        // Tanpa gambar di Pengaturan: gambar bawaan Terratai
+        $this->get('/')->assertSee('<meta property="og:image" content="'.url('/og-terratai.png').'"', false)->assertSee('summary_large_image', false);
+        $this->assertSame([1200, 630], array_slice(getimagesize(public_path('og-terratai.png')), 0, 2));
 
         $this->actingAs($this->anggota(User::ADMIN))->put(route('admin.pengaturan.update'), $this->isianPengaturan(['og_gambar' => $this->png(2000, 2000)]));
         $og = app(Situs::class)->og_gambar;

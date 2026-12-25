@@ -8,6 +8,14 @@ use App\Models\Artikel;
 /** Data terstruktur JSON-LD. Dirender di layout lewat @push('jsonld'). */
 class Seo
 {
+    /** Gambar berbagi 1200×630 bila halaman dan Pengaturan tidak punya gambar. */
+    public const GAMBAR_BAWAAN = '/og-terratai.png';
+
+    private const LOGO_BAWAAN = '/logo-terratai.svg';
+
+    /** Nama sebelum menjadi Terratai (24 Des 2026), agar mesin pencari mengaitkan keduanya. */
+    private const NAMA_LAMA = 'Komunitas AI Purwokerto';
+
     public static function json(array $data): string
     {
         return json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
@@ -28,13 +36,14 @@ class Seo
                     '@type' => 'Organization',
                     '@id' => route('beranda').'#organisasi',
                     'name' => $situs->nama_komunitas,
+                    'alternateName' => self::NAMA_LAMA,
                     'url' => route('beranda'),
                     'description' => $situs->tagline,
                     'areaServed' => 'Indonesia',
                     'sameAs' => $sameAs ?: null,
                     'email' => $situs->email_kontak ?: null,
-                    'logo' => $situs->logo_gambar ? url($situs->logo_gambar) : ($situs->favicon_gambar ? url($situs->favicon_gambar) : null),
-                    'image' => $situs->og_gambar ? url($situs->og_gambar) : null,
+                    'logo' => url($situs->logo_gambar ?: $situs->favicon_gambar ?: self::LOGO_BAWAAN),
+                    'image' => url($situs->og_gambar ?: self::GAMBAR_BAWAAN),
                     'knowsAbout' => array_values(array_column(Minat::semua(), 'label')),
                     'location' => self::tempat($situs),
                 ]),
@@ -42,6 +51,7 @@ class Seo
                     '@type' => 'WebSite',
                     '@id' => route('beranda').'#situs',
                     'name' => $situs->nama_komunitas,
+                    'alternateName' => self::NAMA_LAMA,
                     'url' => route('beranda'),
                     'inLanguage' => 'id-ID',
                     'publisher' => ['@id' => route('beranda').'#organisasi'],

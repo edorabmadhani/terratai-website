@@ -10,8 +10,8 @@
         $deskripsiHalaman = $bagian('deskripsi') ?: $situs->seo_deskripsi;
         $kanonik = $bagian('canonical') ?: url()->current();
         $robots = $situs->disembunyikan() ? 'noindex, nofollow' : (trim($__env->yieldContent('robots')) ?: 'index, follow, max-image-preview:large');
-        // Gambar berbagi: dari halaman (foto acara/blog/karya) → gambar situs di Pengaturan → tidak ada
-        $gambarOg = $bagian('og_gambar') ?: $situs->og_gambar;
+        // Gambar berbagi: dari halaman (foto acara/blog/karya) → gambar situs di Pengaturan → bawaan
+        $gambarOg = $bagian('og_gambar') ?: $situs->og_gambar ?: \App\Support\Seo::GAMBAR_BAWAAN;
     @endphp
     <title>{{ $judulHalaman }}</title>
     <meta name="description" content="{{ $deskripsiHalaman }}">

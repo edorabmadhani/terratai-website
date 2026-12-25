@@ -1,7 +1,12 @@
 @extends('layouts.app')
 
 @section('title', ($kategori ? \App\Support\Minat::semua()[$kategori]['singkat'].' — ' : '').'Blog AI | '.$situs->nama_pendek)
-@section('deskripsi', 'Tips, tutorial, dan rekap meetup seputar AI dari anggota '.$situs->nama_komunitas.'. Ditulis untuk pemula sampai yang sudah mahir.')
+@section('deskripsi', $kategori
+    ? 'Tulisan '.\App\Support\Minat::label($kategori).' dari anggota '.$situs->nama_komunitas.': tips, tutorial, dan pengalaman memakai AI untuk pemula sampai yang sudah mahir.'
+    : 'Tips, tutorial, dan rekap meetup seputar AI dari anggota '.$situs->nama_komunitas.'. Ditulis untuk pemula sampai yang sudah mahir.')
+@if ($kategori && $daftar->isEmpty())
+    @section('robots', 'noindex, follow')
+@endif
 @section('canonical', $daftar->currentPage() > 1 ? $daftar->url($daftar->currentPage()) : ($kategori ? route('blog.index', ['kategori' => $kategori]) : route('blog.index')))
 
 @push('jsonld')

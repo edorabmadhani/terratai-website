@@ -10,6 +10,7 @@ use App\Support\Situs;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request as PermintaanHttp;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class PetaSitusTest extends TestCase
@@ -83,6 +84,38 @@ class PetaSitusTest extends TestCase
         $this->assertNotNull($terakhir);
         $this->get('/sitemap-blog.xml', ['If-Modified-Since' => $terakhir])->assertStatus(304);
         $this->get('/sitemap-tidak-ada.xml')->assertNotFound();
+    }
+
+    public function test_login_tidak_mengubah_lastmod_profil(): void
+    {
+        $anggota = $this->anggota(atribut: ['tampil_di_direktori' => true]);
+        $sebelum = $anggota->fresh()->updated_at;
+        $this->travel(3)->days();
+
+        $this->get(URL::temporarySignedRoute('masuk.tautan', now()->addMinutes(5), ['user' => $anggota->id]))->assertRedirect();
+
+        $this->assertAuthenticatedAs($anggota);
+        $this->assertTrue($anggota->fresh()->terakhir_masuk_at->isToday());
+        $this->assertTrue($sebelum->equalTo($anggota->fresh()->updated_at), 'login bukan perubahan isi profil');
+    }
+
+    public function test_halaman_kategori_punya_judul_dan_deskripsi_sendiri_dan_yang_kosong_noindex(): void
+    {
+        $this->tulisan('tulisan-satu', 'bisnis-umkm');
+        $ambil = fn (string $url, string $pola) => preg_match($pola, $this->get($url)->assertOk()->getContent(), $m) ? $m[1] : null;
+        $judul = '#<title>(.*?)</title>#';
+        $deskripsi = '#<meta name="description" content="(.*?)"#';
+        $robots = '#<meta name="robots" content="(.*?)"#';
+
+        foreach (['/blog', '/karya'] as $halaman) {
+            foreach ([$judul, $deskripsi] as $pola) {
+                $this->assertNotSame($ambil($halaman, $pola), $ambil("{$halaman}?kategori=bisnis-umkm", $pola));
+            }
+            $this->assertStringContainsString('Bisnis &amp; UMKM', $ambil("{$halaman}?kategori=bisnis-umkm", $deskripsi));
+            $this->assertSame('noindex, follow', $ambil("{$halaman}?kategori=etika-hukum", $robots));
+            $this->assertStringStartsWith('index', $ambil($halaman, $robots), 'halaman utama tetap diindeks walau masih kosong');
+        }
+        $this->assertStringStartsWith('index', $ambil('/blog?kategori=bisnis-umkm', $robots));
     }
 
     public function test_judul_dengan_ampersand_tidak_di_escape_dua_kali(): void

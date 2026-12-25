@@ -2,6 +2,20 @@
 
 Perubahan penting pada situs Terratai, yang terbaru di atas. Situs ini diperbarui bertahap tanpa nomor versi, jadi catatannya dikelompokkan per tanggal. Susunannya mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
+## 2026-12-25
+
+### Ditambahkan
+
+- Gambar bawaan saat tautan dibagikan, untuk halaman yang tidak punya foto sendiri.
+- Judul dan deskripsi sendiri untuk tiap kategori blog dan karya.
+- Logo dan nama lama komunitas di data terstruktur untuk mesin pencari.
+
+### Diperbaiki
+
+- Tanggal perubahan profil di sitemap ikut berubah setiap kali anggota masuk.
+- Halaman kategori yang masih kosong tidak lagi ditawarkan ke mesin pencari.
+- Alamat dengan `www` dialihkan ke alamat tanpa `www`.
+
 ## 2026-12-24
 
 Rilis pertama situs Terratai, penerus portal Komunitas AI Purwokerto.

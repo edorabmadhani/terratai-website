@@ -52,7 +52,7 @@ Found a security problem? Please don't open a public issue. Email help@terratai.
 
 ## Run it locally
 
-Built with Laravel 13, SQLite, Blade, Tailwind CSS 4, and Vite. You need PHP 8.4 (with GD), Composer, and Node.js.
+Built with Laravel 13, Blade, Tailwind CSS 4, and Vite. Local development uses SQLite; the live site runs on MariaDB. You need PHP 8.4 (with GD), Composer, and Node.js.
 
 ```bash
 git clone https://github.com/edorabmadhani/terratai-website.git

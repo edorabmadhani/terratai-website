@@ -6,7 +6,9 @@ use App\Models\Acara;
 use App\Models\Artikel;
 use App\Services\PemrosesFoto;
 use App\Support\Minat;
+use App\Support\Seo;
 use App\Support\Situs;
+use App\Support\UseCase;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 
@@ -23,6 +25,8 @@ class GeoController extends Controller
             ? "# {$situs->nama_komunitas}\n\n> Situs ini belum dibuka untuk dirangkum mesin pencari atau asisten AI.\n"
             : view('geo.llms', [
                 'ringkasan' => $situs->deskripsi_ai ?: trim($situs->tagline.' '.$situs->hero_deskripsi),
+                'namaLama' => Seo::NAMA_LAMA,
+                'useCase' => array_map(fn (string $jenis) => UseCase::ambil($jenis) + ['url' => route('use-case', $jenis)], UseCase::JENIS),
                 'kategori' => array_column(Minat::semua(), 'label'),
                 'acara' => Acara::query()->mendatang()->where('status', Acara::TERBIT)->limit(10)->get(),
                 'tulisan' => Artikel::terbit()->limit(15)->get(['slug', 'judul', 'ringkasan', 'terbit_at']),

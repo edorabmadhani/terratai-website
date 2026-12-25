@@ -52,7 +52,7 @@ Terratai 的前身是 Komunitas AI Purwokerto（普禾加多 AI 社区）。无�
 
 ## 本地运行
 
-技术栈：Laravel 13、SQLite、Blade、Tailwind CSS 4 和 Vite。需要 PHP 8.4（含 GD 扩展）、Composer 和 Node.js。
+技术栈：Laravel 13、Blade、Tailwind CSS 4 和 Vite。本地开发使用 SQLite，线上网站使用 MariaDB。需要 PHP 8.4（含 GD 扩展）、Composer 和 Node.js。
 
 ```bash
 git clone https://github.com/edorabmadhani/terratai-website.git

@@ -7,6 +7,7 @@ use App\Models\Pengaturan;
 use App\Models\User;
 use App\Services\PemrosesFoto;
 use App\Support\DaftarPengaturan;
+use App\Support\Seo;
 use App\Support\Situs;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -172,6 +173,12 @@ class SeoGeoTest extends TestCase
         $this->assertStringStartsWith('text/markdown', $res->headers->get('Content-Type'));
         $res->assertSee('# Terratai', false)->assertSee('Meetup GEO Banyumas')->assertSee(route('acara.show', 'meetup-geo'))
             ->assertSee('Jaringan & Keamanan Siber', false)->assertSee('Rp50.000');
+
+        // Halaman tetap yang menjelaskan komunitas, dan nama lama agar dikenali sebagai komunitas yang sama
+        foreach ([route('program.index'), route('chapter'), route('use-case', 'umkm'), route('use-case', 'sekolah'), route('pengurus'), route('tentang')] as $alamat) {
+            $res->assertSee('('.$alamat.')', false);
+        }
+        $res->assertSee('Sebelumnya bernama '.Seo::NAMA_LAMA, false);
 
         // Saat disembunyikan atau AI tidak diizinkan: hanya pemberitahuan singkat
         $this->atur(['izinkan_ai_crawler' => '0']);

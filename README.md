@@ -61,7 +61,7 @@ Cara menjalankan proyek, aturan kode, dan langkah pull request ada di [CONTRIBUT
 
 ## Teknologi
 
-Laravel 13, PHP 8.4, SQLite, Blade, Tailwind CSS 4, dan Vite.
+Laravel 13, PHP 8.4, Blade, Tailwind CSS 4, dan Vite. Database: SQLite di komputer lokal, MariaDB di situs yang tayang.
 
 ## Menjalankan di komputer sendiri
 

@@ -14,7 +14,7 @@ class Seo
     private const LOGO_BAWAAN = '/logo-terratai.svg';
 
     /** Nama sebelum menjadi Terratai (24 Des 2026), agar mesin pencari mengaitkan keduanya. */
-    private const NAMA_LAMA = 'Komunitas AI Purwokerto';
+    public const NAMA_LAMA = 'Komunitas AI Purwokerto';
 
     public static function json(array $data): string
     {

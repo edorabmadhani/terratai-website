@@ -3,14 +3,21 @@
 
 > {!! $ringkasan !!}
 
-Komunitas belajar kecerdasan buatan (AI) yang terbuka untuk umum, berbasis di {!! $situs->geo_tempat !!}, Indonesia. Keanggotaan gratis; sebagian acara khusus berbayar dan harganya tertera di halaman acara.
+Komunitas belajar kecerdasan buatan (AI) yang berpusat di {!! $situs->geo_tempat !!}, dan terbuka untuk siapa saja di Indonesia. Sebelumnya bernama {!! $namaLama !!}. Keanggotaan gratis; sebagian acara khusus berbayar dan harganya tertera di halaman acara.
 
 ## Halaman utama
 
 - [Beranda]({{ route('beranda') }}): profil komunitas, kegiatan, dan cara bergabung
+- [Tentang kami]({{ route('tentang') }}): asal komunitas, untuk siapa, dan apa yang dilakukan
+- [Program]({{ route('program.index') }}): program tetap, untuk siapa, bentuk kegiatannya, dan apa yang didapat peserta
 - [Acara]({{ route('acara.index') }}): jadwal meetup, kelas online, dan workshop AI
 - [Blog]({{ route('blog.index') }}): tips, tutorial, dan rekap meetup dari anggota
 - [Karya anggota]({{ route('karya.index') }}): proyek AI buatan anggota
+@foreach ($useCase as $u)
+- [{!! $u['judul'] !!}]({{ $u['url'] }}): {!! $u['deskripsi'] !!}
+@endforeach
+- [Chapter]({{ route('chapter') }}): cara membuka chapter di kabupaten atau kota lain
+- [Pengurus]({{ route('pengurus') }}): struktur kepengurusan
 - [Direktori anggota]({{ route('anggota.index') }}): anggota komunitas beserta minat dan levelnya (tanpa data kontak)
 - [Kemitraan]({{ route('kemitraan') }}): kerja sama dengan kampus, sekolah, UMKM, instansi, dan penyedia tempat
 - [Verifikasi sertifikat]({{ route('sertifikat.cari') }}): cek keaslian sertifikat acara

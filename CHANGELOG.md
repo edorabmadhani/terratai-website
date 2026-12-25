@@ -9,6 +9,11 @@ Perubahan penting pada situs Terratai, yang terbaru di atas. Situs ini diperbaru
 - Gambar bawaan saat tautan dibagikan, untuk halaman yang tidak punya foto sendiri.
 - Judul dan deskripsi sendiri untuk tiap kategori blog dan karya.
 - Logo dan nama lama komunitas di data terstruktur untuk mesin pencari.
+- Halaman Program, Chapter, Use Case, Pengurus, dan Tentang Kami di ringkasan untuk asisten AI (`llms.txt`).
+
+### Diubah
+
+- Situs yang tayang kini memakai MariaDB. Pengembangan lokal tetap memakai SQLite.
 
 ### Diperbaiki
 

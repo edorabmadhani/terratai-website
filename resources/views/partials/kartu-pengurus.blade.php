@@ -1,4 +1,4 @@
-<li class="panel-kaca flex flex-col p-5">
+<li class="panel-kaca flex flex-col p-5 {{ $kelas ?? '' }}">
     <p class="label-mono">{{ $pengurusItem->label() }}</p>
     <p class="mt-3 text-lg text-white">{{ $pengurusItem->user->nama }}</p>
     @if ($pengurusItem->nomorPublik())

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Api\Katalog;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 /** docs.<domain>: dokumentasi cek_email, noindex, dan subdomain lain yang dialihkan ke situs utama. */
@@ -27,6 +28,18 @@ class DokumenApiTest extends TestCase
             if ($aksi->nama !== 'cek_email' && str_contains($aksi->nama, '_')) {
                 $res->assertDontSee($aksi->nama);
             }
+        }
+    }
+
+    public function test_aset_docs_dari_host_docs_walau_alamat_dipaksa_ke_domain_utama(): void
+    {
+        // Di produksi forceRootUrl aktif; CSP hanya mengizinkan CSS, skrip, dan gambar dari host yang sama
+        URL::forceRootUrl('https://utama.test');
+        $isi = $this->get($this->docs())->assertOk()->assertSee($this->docs('/logo-terratai.svg'), false)->getContent();
+        preg_match_all('/<(?:link|script|img)\b[^>]*(?:href|src)="(https?:[^"]+)"/', $isi, $aset);
+        $this->assertNotEmpty($aset[1]);
+        foreach ($aset[1] as $alamat) {
+            $this->assertStringStartsWith($this->docs('/'), $alamat);
         }
     }
 

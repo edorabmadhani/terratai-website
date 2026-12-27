@@ -100,6 +100,17 @@ class SeoGeoTest extends TestCase
         $this->assertSame(2, substr_count($html, '"alternateName":"Komunitas AI Purwokerto"'), 'Organization dan WebSite');
     }
 
+    public function test_lambang_di_semua_berkas_memakai_bentuk_yang_sama(): void
+    {
+        $bentuk = [];
+        foreach ([public_path('logo-terratai.svg'), public_path('favicon.svg'), resource_path('views/partials/teratai.blade.php')] as $berkas) {
+            $this->assertSame(1, preg_match('/ d="(M[^"]{1000,})"/', file_get_contents($berkas), $cocok), $berkas);
+            $bentuk[] = $cocok[1];
+        }
+
+        $this->assertCount(1, array_unique($bentuk), 'logo berwarna, ikon tab, dan lambang satu warna harus dari vektor yang sama');
+    }
+
     public function test_aset_docroot_ikut_dikirim_saat_deploy(): void
     {
         foreach (['favicon.svg', 'logo-terratai.svg', 'og-terratai.png'] as $berkas) {

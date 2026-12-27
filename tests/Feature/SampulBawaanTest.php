@@ -21,7 +21,7 @@ class SampulBawaanTest extends TestCase
         $this->tulisan('tanpa-foto', null);
 
         foreach (['/blog', '/blog/tanpa-foto'] as $alamat) {
-            $this->get($alamat)->assertOk()->assertSee('class="lambang-warna size-20"', false);
+            $this->get($alamat)->assertOk()->assertSee('class="lambang-warna size-16"', false);
         }
     }
 
@@ -30,7 +30,7 @@ class SampulBawaanTest extends TestCase
         $this->tulisan('ada-foto', '/foto/unggahan/uji.webp');
 
         foreach (['/blog', '/blog/ada-foto'] as $alamat) {
-            $this->get($alamat)->assertOk()->assertSee('/foto/unggahan/uji.webp', false)->assertDontSee('lambang-warna size-20', false);
+            $this->get($alamat)->assertOk()->assertSee('/foto/unggahan/uji.webp', false)->assertDontSee('lambang-warna size-16', false);
         }
     }
 }

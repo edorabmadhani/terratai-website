@@ -2,6 +2,12 @@
 
 Perubahan penting pada situs Terratai, yang terbaru di atas. Situs ini diperbarui bertahap tanpa nomor versi, jadi catatannya dikelompokkan per tanggal. Susunannya mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
+## 2026-12-27
+
+### Diubah
+
+- Logo di seluruh situs, ikon tab, dan gambar berbagi kini memakai berkas vektor asli pemenang sayembara, termasuk huruf pada tulisan "Terratai".
+
 ## 2026-12-25
 
 ### Ditambahkan

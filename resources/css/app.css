@@ -3,6 +3,14 @@
 @import '@fontsource-variable/outfit';
 @import '@fontsource-variable/jetbrains-mono';
 
+/* Tulisan pada logo saja: Cal Sans tebal bentuk geometris (GEOM 50, opsz 48), sama dengan berkas logo asli. Huruf Latin dasar, lisensi OFL. */
+@font-face {
+    font-family: 'Cal Sans Logo';
+    src: url('../fonts/cal-sans/cal-sans-logo.woff') format('woff');
+    font-weight: 700;
+    font-display: swap;
+}
+
 /* Kelas Tailwind literal di PHP (posisi peta, tinggi batang) ikut di-build */
 @source '../../app';
 @source '../../storage/framework/views/*.php';
@@ -15,7 +23,7 @@
     /*
      * --color-white = warna tinta (teks utama): gelap di tema terang, putih di tema gelap, jadi semua text-white/xx ikut.
      * Putih yang TIDAK boleh berganti (teks di atas warna merek, kotak QR) pakai --color-putih.
-     * WARNA MEREK (sementara, menunggu logo pemenang): ganti di sini + blok terang/gelap di bawah.
+     * WARNA MEREK (biru malam = warna tulisan logo): ganti di sini + blok terang/gelap di bawah.
      *   merek-tua = bidang & tombol (selalu gelap, aman untuk teks putih) · merek = tautan & ikon · aksen = sorotan kecil
      */
     --color-white: #0b1b3a;
@@ -27,10 +35,11 @@
     --color-merek-tua: #0046ad;
     --color-merek: #0050c0;
     --color-aksen: #0b7285;
-    --color-biru-malam: #022564;
+    --color-biru-malam: #002666;
 
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
     --font-judul: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-logo: 'Cal Sans Logo', 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
     --breakpoint-xs: 30rem; /* 480px: tombol hero jadi kolom di bawah ini */
@@ -70,6 +79,7 @@
     --pita: #eef4fc;
     --titik-peta: #b3c8e6;
     --panah-pilih: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1b3a99' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --logo-teks: #002666;
     --lambang-warna: block;
     --lambang-putih: none;
     --ikon-matahari: none;
@@ -108,6 +118,7 @@
     --pita: #0b1938;
     --titik-peta: #2b4270;
     --panah-pilih: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff99' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --logo-teks: #fff;
     --lambang-warna: none;
     --lambang-putih: block;
     --ikon-matahari: block;
@@ -210,11 +221,10 @@
     }
 
     .logo-teks {
-        font-family: var(--font-judul);
+        font-family: var(--font-logo);
         font-weight: 700;
         font-size: 1.3rem;
-        letter-spacing: -0.02em;
-        color: var(--color-white);
+        color: var(--logo-teks);
     }
 
     .lambang-warna { display: var(--lambang-warna); }

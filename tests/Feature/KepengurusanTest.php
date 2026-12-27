@@ -139,6 +139,18 @@ class KepengurusanTest extends TestCase
         $this->assertContains(route('pengurus'), collect(app(PetaSitus::class)->bagian('halaman'))->pluck('loc')->all());
     }
 
+    public function test_beranda_versi_hp_hanya_menampilkan_tiga_pengurus_pertama(): void
+    {
+        $periode = $this->periode();
+        foreach (['ketua', 'sekretaris', 'bendahara', 'event', 'media'] as $jabatan) {
+            $this->pengurus($jabatan, true, periode: $periode);
+        }
+
+        // Kartu ke-4 dan seterusnya disembunyikan di HP; di halaman /pengurus semuanya tetap tampil
+        $this->assertSame(2, substr_count($this->get(route('beranda'))->assertOk()->getContent(), 'max-sm:hidden'));
+        $this->assertStringNotContainsString('max-sm:hidden', $this->get(route('pengurus'))->assertOk()->getContent());
+    }
+
     public function test_menu_kepengurusan_di_saya_hanya_untuk_yang_terlibat(): void
     {
         Notification::fake();

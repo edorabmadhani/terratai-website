@@ -21,7 +21,8 @@
             @endforeach
         </ul>
 
-        <div class="flex items-center gap-2">
+        {{-- Di bawah 22rem (352px) jarak dirapatkan supaya logo tidak tertabrak tombol tema --}}
+        <div class="flex items-center gap-2 max-[22rem]:gap-1">
             @include('partials.ganti-tema')
             @auth
                 <details class="menu-hp relative" data-menu-hp>
@@ -48,7 +49,7 @@
                     </div>
                 </details>
             @else
-                <a href="{{ route('masuk') }}" class="tombol-utama">
+                <a href="{{ route('masuk') }}" class="tombol-utama max-[22rem]:px-2.5">
                     Masuk
                 </a>
             @endauth

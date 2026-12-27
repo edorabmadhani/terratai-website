@@ -17,6 +17,8 @@ Perubahan penting pada situs Terratai, yang terbaru di atas. Situs ini diperbaru
 
 ### Diperbaiki
 
+- Logo tidak lagi tertabrak tombol tema di layar yang sangat sempit.
+- Tautan di footer lebih mudah diketuk di HP, dan daftar pengurus di beranda versi HP lebih ringkas.
 - Tanggal perubahan profil di sitemap ikut berubah setiap kali anggota masuk.
 - Halaman kategori yang masih kosong tidak lagi ditawarkan ke mesin pencari.
 - Alamat dengan `www` dialihkan ke alamat tanpa `www`.

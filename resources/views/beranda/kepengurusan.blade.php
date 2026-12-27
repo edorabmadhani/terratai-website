@@ -12,7 +12,8 @@
 
             <ul class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($ringkasPengurus as $pengurusItem)
-                    @include('partials.kartu-pengurus')
+                    {{-- Di HP cukup 3 pengurus inti; sisanya lewat tombol "Lihat semua pengurus" --}}
+                    @include('partials.kartu-pengurus', ['kelas' => $loop->index >= 3 ? 'max-sm:hidden' : ''])
                 @endforeach
             </ul>
             <div class="mt-8">

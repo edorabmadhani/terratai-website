@@ -9,6 +9,9 @@
         atau MCP (<code class="font-mono text-white/75">{{ url('/mcp') }}</code>), misalnya dari Claude. Token hanya bisa melakukan yang dicentang
         <strong class="text-white/80">dan</strong> yang boleh dilakukan peranmu saat ini. Setiap aksi ubah tercatat di log audit atas namamu.
     </p>
+    <p class="mt-2 max-w-3xl text-sm text-white/70">
+        Untuk bot atau aplikasi yang hanya perlu tahu apakah sebuah email sudah menjadi anggota, ikuti <a href="{{ route('docs') }}" class="text-merek underline underline-offset-4">dokumentasi API cek email</a>.
+    </p>
 
     @if ($tokenBaru)
         <section class="panel-kaca mt-6 border-amber-300/40 p-5" aria-labelledby="judul-token-baru">

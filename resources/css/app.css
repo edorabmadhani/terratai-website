@@ -588,6 +588,23 @@
         display: inline-flex;
     }
 
+    /* ---------- Halaman dokumentasi API (docs.<domain>) ---------- */
+    .dokumen section { margin-top: 3.5rem; scroll-margin-top: 5rem; }
+    .dokumen h2 { font-size: 1.5rem; line-height: 1.25; }
+    .dokumen :is(section > p, li, dd) { max-width: 42rem; line-height: 1.7; color: color-mix(in srgb, var(--color-white) 78%, transparent); }
+    .dokumen section > p { margin-top: 1rem; overflow-wrap: anywhere; }
+    .dokumen ol { margin-top: 1rem; padding-left: 1.4rem; list-style: decimal; }
+    .dokumen li + li { margin-top: 0.5rem; }
+    .dokumen a { color: var(--color-merek); text-decoration: underline; text-underline-offset: 3px; }
+    .dokumen strong { color: var(--color-white); font-weight: 600; }
+    .dokumen dl { margin-top: 1.5rem; border-top: 1px solid var(--color-garis); }
+    .dokumen dl > div { display: grid; gap: 0.25rem 1.5rem; border-bottom: 1px solid var(--color-garis); padding: 0.85rem 0; }
+    .dokumen dt { font-weight: 600; color: var(--color-white); }
+    .dokumen :is(p, li, dt, dd) code { font-family: var(--font-mono); font-size: 0.86em; color: var(--color-white); }
+    @media (min-width: 40rem) {
+        .dokumen dl > div { grid-template-columns: 15rem minmax(0, 1fr); }
+    }
+
     /* Pita: bidang selang-seling & bidang merek */
     .pita { background: var(--pita); }
 

@@ -15,6 +15,7 @@ class Izin
     public const DAFTAR = [
         'baca' => ['label' => 'Baca', 'keterangan' => 'Membaca semua fitur panel sesuai peranmu (tanpa WA, email, dan usia anggota).', 'gate' => 'akses-admin'],
         'anggota-pribadi' => ['label' => 'Data pribadi anggota', 'keterangan' => 'Ikut membaca email, WhatsApp, usia, dan kontak pengaju kemitraan.', 'gate' => 'lihat-data-pribadi'],
+        'cek-email' => ['label' => 'Cek email anggota', 'keterangan' => 'Hanya menjawab apakah satu email sudah menjadi anggota. Tidak bisa membaca data lain. Cocok untuk bot atau aplikasi luar.', 'gate' => 'lihat-data-pribadi'],
         'acara' => ['label' => 'Acara & peserta', 'keterangan' => 'Buat/ubah/hapus program, buat/ubah/batalkan acara, presensi, keluarkan peserta, terbitkan/cabut sertifikat, hapus foto kegiatan.', 'gate' => 'kelola-acara'],
         'konten' => ['label' => 'Konten', 'keterangan' => 'Moderasi & ubah karya, tulis/moderasi blog, hapus komentar, periksa ulang moderasi AI.', 'gate' => 'kelola-konten'],
         'voting' => ['label' => 'Voting', 'keterangan' => 'Buat, ubah, tutup, hapus voting.', 'gate' => 'kelola-voting'],

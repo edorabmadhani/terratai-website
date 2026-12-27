@@ -285,6 +285,10 @@ class Katalog
                     ];
                 }),
 
+            new Aksi('cek_email', 'Cek email anggota', 'Menjawab apakah satu email sudah menjadi anggota. Tidak mengirim data lain tentang pemiliknya.', 'baca', 'lihat-data-pribadi', 'cek-email',
+                param: ['email' => ['string', true, 'Email akun Google yang dipakai masuk ke situs.', null]], lewatPost: true,
+                baca: fn (array $p) => self::cekEmail($p['email'])),
+
             // ---------- Pengaturan & audit ----------
             new Aksi('pengaturan', 'Pengaturan situs', 'Semua pengaturan situs beserta nilainya sekarang.', 'baca', 'kelola-pengaturan',
                 baca: fn () => collect(DaftarPengaturan::bidang())->map(fn ($b, $kunci) => [
@@ -547,6 +551,23 @@ class Katalog
                 param: ['mode' => ['string', true, 'Mode baru.', array_keys(KunciModerasi::MODE)]],
                 controller: [Admin\ModerasiAiController::class, 'mode'], wajibAlasan: true),
         ];
+    }
+
+    /** Akun diblokir atau terhapus dijawab sama dengan email yang tidak dikenal. @return array{email: string, anggota: bool, status: string} */
+    private static function cekEmail(string $email): array
+    {
+        $email = mb_strtolower(trim($email));
+        if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            throw new GalatApi('parameter_tidak_valid', 'Format email tidak valid.', 422, ['email' => ['Format email tidak valid.']]);
+        }
+        $user = User::query()->whereNull('diblokir_at')->where('email', $email)->first();
+        $status = match (true) {
+            $user === null => 'tidak_ada',
+            $user->profilLengkap() => 'aktif',
+            default => 'belum_lengkap',
+        };
+
+        return ['email' => $email, 'anggota' => $status === 'aktif', 'status' => $status];
     }
 
     private static function ai(?ModerasiOtomatis $r): ?array

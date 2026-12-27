@@ -6,6 +6,7 @@ use App\Http\Controllers\AnggotaController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ChapterController;
+use App\Http\Controllers\DokumenApiController;
 use App\Http\Controllers\GeoController;
 use App\Http\Controllers\HalamanController;
 use App\Http\Controllers\JuriLombaController;
@@ -31,6 +32,12 @@ use Illuminate\Support\Facades\Route;
 
 // Tidak ada closure di sini (agar `route:cache` bisa dipakai). Hak akses lewat Gate (`can:`).
 $slug = '[a-z0-9\-]+';
+
+// ---------- docs.<domain>: dokumentasi API (noindex, tanpa sesi). Harus paling atas; alamat lain di subdomain ini dialihkan AlamatResmi ----------
+Route::domain(config('app.docs_host'))->withoutMiddleware('web')->group(function () {
+    Route::get('/', [DokumenApiController::class, 'tampil'])->name('docs');
+    Route::get('/robots.txt', [DokumenApiController::class, 'robots'])->name('docs.robots');
+});
 
 // ---------- Publik ----------
 Route::get('/', BerandaController::class)->name('beranda');

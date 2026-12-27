@@ -13,7 +13,7 @@ use Illuminate\Http\Request;
 
 /**
  * REST API panel pengurus. GET /api/v1 = daftar aksi untuk token ini.
- * GET /api/v1/{aksi}?param=… untuk aksi baca, POST /api/v1/{aksi} (JSON) untuk aksi ubah.
+ * GET /api/v1/{aksi}?param=… untuk aksi baca, POST /api/v1/{aksi} (JSON) untuk aksi ubah dan cek_email.
  * Format: {"ok": true, "data": …, "pesan": …} atau {"ok": false, "galat": {"kode", "pesan", "bidang"}}.
  */
 class PanelController extends Controller
@@ -33,9 +33,8 @@ class PanelController extends Controller
     public function jalankan(Request $request, Pelaksana $pelaksana, string $aksi): JsonResponse
     {
         $definisi = Katalog::cari($aksi);
-        $metodeBenar = $definisi === null || ($definisi->jenis === 'baca') === $request->isMethod('GET');
-        if (! $metodeBenar) {
-            return self::galat(new GalatApi('metode_salah', 'Aksi baca memakai GET, aksi ubah memakai POST.', 405));
+        if ($definisi !== null && ! $request->isMethod($definisi->metode())) {
+            return self::galat(new GalatApi('metode_salah', "Aksi \"{$aksi}\" memakai {$definisi->metode()}.", 405));
         }
 
         $input = $request->isMethod('GET') ? $request->query() : $request->json()->all();

@@ -4,9 +4,15 @@ Perubahan penting pada situs Terratai, yang terbaru di atas. Situs ini diperbaru
 
 ## 2026-12-27
 
+### Ditambahkan
+
+- API untuk memeriksa apakah sebuah email sudah menjadi anggota, dengan izin token tersendiri yang tidak membuka data lain.
+- Dokumentasi API itu di `docs.terratai.ai.id`, yang tidak ditampilkan di mesin pencari.
+
 ### Diubah
 
 - Logo di seluruh situs, ikon tab, dan gambar berbagi kini memakai berkas vektor asli pemenang sayembara, termasuk huruf pada tulisan "Terratai".
+- Subdomain yang tidak dipakai dialihkan ke domain utama.
 
 ## 2026-12-25
 

@@ -44,7 +44,7 @@ class HeaderKeamanan
         // Speculation Rules (prefetch tautan saat disorot, GeoController::spekulasi): lewat header karena CSP melarang
         // <script type="speculationrules"> inline. Hanya halaman HTML; Content-Type kosong = view (diisi text/html saat dikirim).
         $jenis = (string) $h->get('Content-Type');
-        if (! $response->isRedirection() && ($jenis === '' || str_starts_with($jenis, 'text/html'))) {
+        if (! $response->isRedirection() && $request->getHost() !== config('app.docs_host') && ($jenis === '' || str_starts_with($jenis, 'text/html'))) {
             $h->set('Speculation-Rules', '"'.route('spekulasi', absolute: false).'"');
         }
 

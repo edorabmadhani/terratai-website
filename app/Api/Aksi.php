@@ -13,6 +13,7 @@ use Closure;
  * $isiAwal: fn(array $p, array $model): array — melengkapi input dari data tersimpan (ubah sebagian)
  * $hasil: fn(array $model, ?string $idBaru, Konteks $k): array — data yang dikembalikan setelah aksi ubah berhasil
  * $skalar: nama param => nama argumen controller (nilai biasa, bukan model)
+ * $lewatPost: aksi baca yang memakai POST, agar data pribadi di parameter (email) tidak masuk URL dan log server
  */
 final class Aksi
 {
@@ -32,11 +33,17 @@ final class Aksi
         public bool $wajibAlasan = false,
         public bool $merusak = false,
         public array $skalar = [],
+        public bool $lewatPost = false,
     ) {}
 
     public function izinDibutuhkan(): string
     {
-        return $this->jenis === 'baca' ? Izin::BACA : (string) $this->izin;
+        return $this->jenis === 'baca' ? ($this->izin ?? Izin::BACA) : (string) $this->izin;
+    }
+
+    public function metode(): string
+    {
+        return $this->jenis === 'baca' && ! $this->lewatPost ? 'GET' : 'POST';
     }
 
     /** Parameter lengkap, termasuk "alasan" untuk aksi uang/peran. */
@@ -55,7 +62,7 @@ final class Aksi
             'keterangan' => $this->keterangan,
             'jenis' => $this->jenis,
             'izin' => $this->izinDibutuhkan(),
-            'metode' => $this->jenis === 'baca' ? 'GET' : 'POST',
+            'metode' => $this->metode(),
             'param' => collect($this->semuaParam())->map(fn ($p, $nama) => array_filter([
                 'nama' => $nama, 'tipe' => $p[0], 'wajib' => $p[1], 'keterangan' => $p[2], 'pilihan' => $p[3] ?? null,
             ], fn ($v) => $v !== null))->values()->all(),

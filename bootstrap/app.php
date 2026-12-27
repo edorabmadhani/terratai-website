@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\AkunAktif;
+use App\Http\Middleware\AlamatResmi;
 use App\Http\Middleware\AutentikasiTokenAi;
 use App\Http\Middleware\AutentikasiTokenApi;
 use App\Http\Middleware\HeaderAdmin;
@@ -28,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Proksi tepercaya (Cloudflare) diatur di AppServiceProvider::boot dari config('app.trusted_proxies').
         // HeaderKeamanan GLOBAL (bukan grup web): respons 404, redirect login, dan halaman galat juga mendapat CSP & kawan-kawan
         $middleware->append(HeaderKeamanan::class);
+        $middleware->append(AlamatResmi::class);
         $middleware->web(prepend: [TanpaGarisMiring::class, KueriSkalar::class]);
         // Cookie "tema" (terang/gelap) diset JavaScript tombol tema, jadi tidak dienkripsi; nilainya disaring di Tema::pilihan()
         $middleware->encryptCookies(except: ['tema']);

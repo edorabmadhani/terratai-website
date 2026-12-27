@@ -331,7 +331,8 @@ class ApiPanelTest extends TestCase
                 continue;
             }
             $param = array_intersect_key($id, $aksi->param);
-            $res = $this->api($teks, $aksi->nama, $param);
+            $param += isset($aksi->param['email']) ? ['email' => $super->email] : [];
+            $res = $this->api($teks, $aksi->nama, $param, $aksi->metode());
             $this->assertSame(200, $res->status(), $aksi->nama.': '.$res->getContent());
             $this->assertTrue($res->json('ok'), $aksi->nama);
         }
@@ -382,6 +383,40 @@ class ApiPanelTest extends TestCase
         $this->api($teks, 'hapus_komentar', ['komentar_id' => $komentar->id], 'POST')->assertOk();
         $this->assertNull($komentar->fresh());
         $this->assertSame('Tes', LogAudit::where('aksi', 'komentar.hapus')->firstOrFail()->data['lewat_token']);
+    }
+
+    // ---------- Cek email (docs.<domain>) ----------
+
+    public function test_cek_email_hanya_menjawab_status_keanggotaan(): void
+    {
+        $admin = $this->anggota(User::ADMIN);
+        $teks = $this->token($admin, ['cek-email']);
+        $this->anggota(atribut: ['email' => 'aktif@contoh.test', 'nama' => 'Rina Rahasia', 'wa' => '6281234567890']);
+        User::factory()->create(['email' => 'baru@contoh.test']);
+        $this->anggota(atribut: ['email' => 'blokir@contoh.test'])->forceFill(['diblokir_at' => now()])->save();
+
+        foreach (['  Aktif@Contoh.test ' => [true, 'aktif'], 'baru@contoh.test' => [false, 'belum_lengkap'], 'blokir@contoh.test' => [false, 'tidak_ada'], 'asing@contoh.test' => [false, 'tidak_ada']] as $email => [$anggota, $status]) {
+            $this->api($teks, 'cek_email', ['email' => $email], 'POST')->assertOk()
+                ->assertExactJson(['ok' => true, 'data' => ['email' => strtolower(trim($email)), 'anggota' => $anggota, 'status' => $status], 'pesan' => null]);
+        }
+        $this->api($teks, 'cek_email', ['email' => 'bukan-email'], 'POST')->assertStatus(422)->assertJsonPath('galat.kode', 'parameter_tidak_valid');
+        $this->api($teks, 'cek_email', [], 'POST')->assertStatus(422);
+        // Email tidak boleh masuk URL (tercatat di log server)
+        $this->api($teks, 'cek_email', ['email' => 'aktif@contoh.test'])->assertStatus(405);
+    }
+
+    public function test_token_cek_email_tidak_bisa_membaca_data_lain(): void
+    {
+        $super = $this->anggota(User::SUPERADMIN);
+        $teks = $this->token($super, ['cek-email']);
+        $this->assertSame(['cek_email'], collect($this->api($teks, '')->assertOk()->json('data.aksi'))->pluck('nama')->all());
+        foreach (['daftar_anggota', 'ringkasan_panel', 'log_audit'] as $aksi) {
+            $this->api($teks, $aksi)->assertForbidden()->assertJsonPath('galat.kode', 'izin_token');
+        }
+
+        // Sebaliknya, izin Baca saja tidak cukup; pengurus tanpa hak data pribadi tidak mendapat izin ini
+        $this->api($this->token($super), 'cek_email', ['email' => 'a@contoh.test'], 'POST')->assertForbidden();
+        $this->assertSame([], TokenApi::terbitkan($this->anggota(), 'x', ['cek-email'], 30)[0]->izin);
     }
 
     // ---------- MCP ----------

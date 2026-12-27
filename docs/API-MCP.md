@@ -19,6 +19,7 @@ Aturan:
 |---|---|---|
 | `baca` | Membaca semua fitur panel (tanpa data pribadi) | pengurus |
 | `anggota-pribadi` | Ikut membaca email, WA, Instagram, usia, nama wali, kontak pengaju kemitraan & chapter | pengurus |
+| `cek-email` | Hanya `cek_email`: apakah satu email sudah menjadi anggota. Tidak membuka aksi lain; dokumentasi untuk pemakainya di `https://docs.domain-kamu` | pemegang hak `lihat-data-pribadi` |
 | `acara` | Program (`buat_program`, `ubah_program`, `hapus_program`), acara (isian `program_id` opsional), presensi, keluarkan peserta, sertifikat, hapus foto kegiatan (terbitkan/cabut sertifikat juga butuh hak `kelola-sertifikat`) | pengurus |
 | `konten` | Moderasi & ubah karya, blog, hapus komentar, periksa ulang moderasi AI | pengurus |
 | `voting` | Buat, ubah, tutup, hapus voting | pengurus |
@@ -41,7 +42,7 @@ Basis: `https://domain-kamu/api/v1`, header `Authorization: Bearer kaip_…`.
 |---|---|
 | `GET /api/v1` | Pemilik token, izin aktif, dan daftar aksi yang boleh dipakai beserta parameternya |
 | `GET /api/v1/{aksi}?param=…` | Aksi baca |
-| `POST /api/v1/{aksi}` (JSON) | Aksi ubah |
+| `POST /api/v1/{aksi}` (JSON) | Aksi ubah, dan `cek_email` (aksi baca yang memakai POST agar email tidak tercatat di log alamat) |
 
 Jawaban:
 

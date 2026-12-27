@@ -54,6 +54,11 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Alamat dokumentasi API: docs.<domain situs>. Lokal (APP_URL berupa IP): docs.localhost, dikenali semua peramban.
+    'docs_host' => env('DOCS_HOST') ?: 'docs.'.(
+        filter_var($hostSitus = (string) parse_url((string) env('APP_URL'), PHP_URL_HOST), FILTER_VALIDATE_IP) || $hostSitus === '' ? 'localhost' : $hostSitus
+    ),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

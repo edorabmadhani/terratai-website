@@ -22,7 +22,8 @@ class DokumenApiTest extends TestCase
         $res = $this->get($this->docs())->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow')
             ->assertHeaderMissing('Speculation-Rules')->assertHeaderMissing('Set-Cookie')
             ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
-            ->assertSee(config('app.url').'/api/v1/cek_email')->assertSee('Cek email anggota');
+            ->assertSee(config('app.url').'/api/v1/cek_email')->assertSee('Cek email anggota')
+            ->assertDontSee('admin/token-api'); // cara membuat token tidak dimuat di halaman umum
 
         foreach (Katalog::semua() as $aksi) {
             if ($aksi->nama !== 'cek_email' && str_contains($aksi->nama, '_')) {

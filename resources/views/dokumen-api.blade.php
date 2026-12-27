@@ -64,7 +64,7 @@
 
     print(sudah_anggota("nama@contoh.com"))
     TEKS;
-    $daftarIsi = ['token' => 'Token', 'permintaan' => 'Permintaan', 'jawaban' => 'Jawaban', 'galat' => 'Galat', 'batas' => 'Batas pemakaian', 'contoh' => 'Contoh kode'];
+    $daftarIsi = ['permintaan' => 'Permintaan', 'jawaban' => 'Jawaban', 'galat' => 'Galat', 'batas' => 'Batas pemakaian', 'contoh' => 'Contoh kode'];
 @endphp
 <!DOCTYPE html>
 <html lang="id" @if ($tema = \App\Support\Tema::pilihan()) data-tema="{{ $tema }}" @endif>
@@ -97,29 +97,13 @@
 
         <main id="isi" class="dokumen">
             <h1 class="judul-bagian">API cek email anggota</h1>
-            <p class="mt-4 text-lg text-white/75">Kirim satu alamat email, lalu API menjawab apakah pemiliknya sudah menjadi anggota di {{ parse_url($situsUtama, PHP_URL_HOST) }}. Nama, nomor WhatsApp, dan data lain tidak ikut dikirim.</p>
-
-            <section id="token" aria-labelledby="judul-token">
-                <h2 id="judul-token">Token</h2>
-                <p>Setiap permintaan memerlukan token. Token dibuat oleh admin atau pengurus yang boleh melihat data anggota: {{ collect($jabatan)->join(', ', ', dan ') }}.</p>
-                <ol>
-                    <li>Masuk ke panel pengurus, lalu buka <a href="{{ $situsUtama }}/admin/token-api">Token API &amp; MCP</a>.</li>
-                    <li>Beri nama sesuai pemakaiannya, misalnya &ldquo;Bot grup WhatsApp&rdquo;.</li>
-                    <li>Centang izin <strong>{{ $izin }}</strong> saja. Dengan izin ini, token tidak bisa membaca atau mengubah data lain.</li>
-                    <li>Pilih masa berlaku, buat token, lalu salin. Token berawalan <code>kaip_</code> dan hanya tampil sekali.</li>
-                </ol>
-                <p>Simpan token di server. Jangan menaruhnya di aplikasi HP, JavaScript halaman web, atau repo publik. Kalau bocor, cabut dari halaman yang sama.</p>
-                @if ($situs->email_kontak)
-                    <p>Tidak punya akses panel? Minta token ke <a href="mailto:{{ $situs->email_kontak }}">{{ $situs->email_kontak }}</a>.</p>
-                @endif
-            </section>
 
             <section id="permintaan" aria-labelledby="judul-permintaan">
                 <h2 id="judul-permintaan">Permintaan</h2>
                 <p><code>POST {{ $alamatApi }}</code></p>
                 @include('partials.blok-kode', ['namaBlok' => 'curl', 'isiBlok' => $contohCurl])
                 <dl>
-                    <div><dt><code>Authorization</code></dt><dd>Header wajib. Isinya <code>Bearer</code>, spasi, lalu token.</dd></div>
+                    <div><dt><code>Authorization</code></dt><dd>Header wajib. Isinya <code>Bearer</code>, spasi, lalu token.@if ($situs->email_kontak) Belum punya token? Minta ke <a href="mailto:{{ $situs->email_kontak }}">{{ $situs->email_kontak }}</a>.@endif</dd></div>
                     <div><dt><code>Content-Type</code></dt><dd>Header wajib. Isinya <code>application/json</code>.</dd></div>
                     <div><dt><code>email</code></dt><dd>Wajib, di isi JSON. Satu alamat per permintaan. Huruf besar dan kecil dianggap sama.</dd></div>
                 </dl>

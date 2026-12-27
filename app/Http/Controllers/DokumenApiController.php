@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Api\Izin;
 use App\Api\Katalog;
-use App\Models\JabatanPengurus;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\URL;
@@ -24,7 +23,6 @@ class DokumenApiController extends Controller
             'alamatApi' => "{$situsUtama}/api/v1/{$aksi->nama}",
             'aksi' => $aksi,
             'izin' => Izin::DAFTAR[$aksi->izinDibutuhkan()]['label'],
-            'jabatan' => array_values(array_filter(JabatanPengurus::semuaJabatan(), fn ($kode) => in_array($aksi->gate, JabatanPengurus::hakUntuk($kode), true), ARRAY_FILTER_USE_KEY)),
         ])->header('X-Robots-Tag', 'noindex, nofollow');
     }
 
